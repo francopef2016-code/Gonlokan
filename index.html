@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06341d">
+<title>Gonlo Kan Brasil 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%9F%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --verde:#0a6b3b; --verde-osc:#06341d; --amarillo:#ffd23f; --azul:#1c3f94;
+  --crema:#fbf6e9; --papel:#ffffff; --tinta:#16231b; --suave:#5b6b61; --linea:#e6dfca;
+  --ok:#0a7a43; --mal:#c23b22; --radio:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--crema);color:var(--tinta);
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+}
+
+/* ---------- Header ---------- */
+header{
+  background:var(--verde-osc);color:#fff;position:relative;overflow:hidden;
+  padding:calc(20px + env(safe-area-inset-top)) 20px 22px;
+}
+header::after{ /* rombo amarillo */
+  content:"";position:absolute;width:150px;height:112px;right:-20px;top:50%;margin-top:-56px;
+  background:var(--amarillo);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+header::before{ /* círculo azul */
+  content:"";position:absolute;width:54px;height:54px;border-radius:50%;right:28px;top:50%;margin-top:-27px;
+  background:var(--azul);z-index:1;box-shadow:inset 0 0 0 3px rgba(255,255,255,.85);
+}
+.head-in{max-width:640px;margin:0 auto;position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;font-weight:600}
+h1{margin:6px 0 10px;font-size:32px;line-height:1.02;font-weight:850;letter-spacing:-.02em;max-width:calc(100% - 110px)}
+h1 span{color:var(--amarillo)}
+.save{display:inline-block;font-size:12.5px;background:rgba(255,255,255,.12);padding:5px 10px;border-radius:99px}
+.save.warn{background:var(--mal)}
+
+/* ---------- Layout ---------- */
+main{max-width:640px;margin:0 auto;padding:6px 16px 0}
+h2{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--suave);margin:26px 4px 10px;font-weight:750}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:16px}
+.muted{color:var(--suave);font-size:14px}
+.pos{color:var(--ok)} .neg{color:var(--mal)}
+
+/* ---------- Resumen ---------- */
+.hero{background:var(--verde);color:#fff;border-radius:22px;padding:22px 20px;margin-top:18px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-30px;bottom:-50px;width:140px;height:140px;border-radius:50%;background:rgba(255,210,63,.14)}
+.hero-label{font-size:14px;font-weight:600;opacity:.9}
+.hero-num{font-size:clamp(42px,13vw,58px);font-weight:850;line-height:1.05;letter-spacing:-.03em;color:var(--amarillo);margin:2px 0 4px}
+.hero-num.loss{color:#ffb4a6}
+.hero-sub{font-size:14px;opacity:.85}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.kpi{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px 14px}
+.kpi span{display:block;font-size:12.5px;color:var(--suave);font-weight:600}
+.kpi b{font-size:21px;letter-spacing:-.02em}
+.persona{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff}
+.a1{background:var(--verde)} .a2{background:var(--azul)} .a3{background:var(--amarillo);color:var(--verde-osc)}
+.pinfo b{display:block;font-size:17px}
+.pinfo small{color:var(--suave);font-size:12.5px;display:block;line-height:1.35}
+.pest{text-align:right;font-size:12.5px;font-weight:650;line-height:1.25}
+.pest strong{display:block;font-size:17px;letter-spacing:-.01em}
+.pest.recibe{color:var(--ok)} .pest.entrega{color:var(--mal)} .pest.ok{color:var(--suave)}
+.pagos{list-style:none;margin:0;padding:0}
+.pagos li{padding:12px 0;border-bottom:1px dashed var(--linea);font-size:16px}
+.pagos li:last-child{border-bottom:0}
+.vacio{text-align:center;color:var(--suave);padding:18px 8px;font-size:15px}
+
+/* ---------- Formularios ---------- */
+label{display:block;font-size:13px;font-weight:650;color:var(--suave);margin-bottom:12px}
+input,select{
+  display:block;width:100%;margin-top:5px;padding:12px 12px;font:inherit;font-size:16px;color:var(--tinta);
+  background:#fff;border:1.5px solid var(--linea);border-radius:12px;appearance:none;-webkit-appearance:none;
+}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--suave) 50%),linear-gradient(135deg,var(--suave) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:36px}
+input:focus,select:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(10,107,59,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.total-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px dashed var(--linea);padding-top:12px;margin-top:2px}
+.total-line b{font-size:22px;letter-spacing:-.02em;color:var(--ok)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  font:inherit;font-weight:700;font-size:15.5px;border:0;border-radius:12px;padding:13px 18px;cursor:pointer;
+  background:var(--verde);color:#fff;flex:1 1 auto;text-align:center;text-decoration:none;
+}
+.btn:active{transform:translateY(1px)}
+.btn.sec{background:var(--amarillo);color:var(--verde-osc)}
+.btn.wa{background:#1fa855}
+.btn.ghost{background:#fff;color:var(--tinta);border:1.5px solid var(--linea)}
+.btn.danger{background:#fff;color:var(--mal);border:1.5px solid #efc3ba}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:-2px 0 14px}
+.chip{font:inherit;font-size:13.5px;font-weight:600;padding:6px 11px;border-radius:99px;border:1.5px solid var(--linea);background:#fff;color:var(--tinta);cursor:pointer}
+.chip:active{background:var(--amarillo)}
+
+/* ---------- Listas ---------- */
+.list-head{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 8px}
+.list-head h2{margin:0}
+.list-head b{font-size:15px}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:11px 8px 11px 14px;margin-bottom:8px}
+.item.editing{border-color:var(--verde);box-shadow:0 0 0 3px rgba(10,107,59,.15)}
+.item-main b{display:block;word-break:break-word}
+.item-main small{color:var(--suave);font-size:12.5px}
+.item-amt{font-weight:800;font-size:16px;white-space:nowrap}
+.item-btns{display:flex}
+.ico{width:38px;height:38px;border:0;background:none;color:var(--suave);font-size:17px;border-radius:10px;cursor:pointer}
+.ico:active{background:var(--crema)}
+
+/* ---------- Navegación inferior ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+.nav button{flex:1;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--suave);padding:9px 2px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+.nav button .ic{font-size:21px;line-height:1.1}
+.nav button[aria-selected="true"]{color:var(--verde)}
+.nav button[aria-selected="true"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--verde)}
+
+/* ---------- Toast y diálogo ---------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--tinta);color:#fff;padding:11px 16px;border-radius:12px;font-size:14.5px;display:flex;gap:14px;align-items:center;
+  max-width:calc(100% - 32px);transition:.2s;z-index:50;
+}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:none;border:0;color:var(--amarillo);font:inherit;font-weight:800;cursor:pointer;padding:0}
+dialog{border:0;border-radius:20px;padding:22px;max-width:min(420px,calc(100% - 32px));width:100%;color:var(--tinta)}
+dialog::backdrop{background:rgba(6,52,29,.55)}
+dialog h3{margin:0 0 8px;font-size:20px}
+dialog p{margin:0 0 14px}
+.warn-text{background:#fff1d6;border-radius:10px;padding:9px 11px;font-size:14px}
+.hint{font-size:13.5px;color:var(--suave);margin:10px 2px 0}
+.link-box{width:100%;margin-top:10px;font-size:12px;height:64px;resize:none;border:1.5px solid var(--linea);border-radius:12px;padding:8px;font-family:ui-monospace,monospace;color:var(--suave)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="eyebrow">🥟 Empanadas → 🇧🇷 Brasil</div>
+    <h1>Gonlo Kan<br><span>Brasil 2027</span></h1>
+    <div class="save" id="saveChip"></div>
+  </div>
+</header>
+
+<main>
+  <!-- ======== RESUMEN ======== -->
+  <section id="tab-resumen" class="tab" role="tabpanel">
+    <div id="resumen"></div>
+  </section>
+
+  <!-- ======== INGRESOS ======== -->
+  <section id="tab-ingresos" class="tab" role="tabpanel" hidden>
+    <h2>Venta de empanadas</h2>
+    <div class="card">
+      <div class="row2">
+        <label>Docenas vendidas
+          <input id="docenas" type="number" inputmode="decimal" min="0" step="any">
+        </label>
+        <label>Precio por docena ($)
+          <input id="precio" type="number" inputmode="decimal" min="0" step="any">
+        </label>
+      </div>
+      <label>¿Quién cobró la plata?
+        <select id="ventaQuien" class="who-select"></select>
+      </label>
+      <div class="total-line"><span class="muted" id="ventaCalc"></span><b id="ventaTotal"></b></div>
+    </div>
+
+    <h2>Otros ingresos</h2>
+    <form id="form-inc" class="card" autocomplete="off">
+      <label>Detalle
+        <input name="desc" type="text" maxlength="80" placeholder="Ej: Propina, venta extra, aporte">
+      </label>
+      <div class="row2">
+        <label>Monto ($)
+          <input name="monto" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+        </label>
+        <label>¿Quién cobró?
+          <select name="quien" class="who-select"></select>
+        </label>
+      </div>
+      <div class="btns">
+        <button class="btn" type="submit" id="submit-inc">Agregar ingreso</button>
+        <button class="btn ghost" type="button" id="cancel-inc" hidden>Cancelar</button>
+      </div>
+    </form>
+
+    <div class="list-head"><h2>Cargados</h2><b class="pos" id="tot-inc"></b></div>
+    <ul class="list" id="list-inc"></ul>
+  </section>
+
+  <!-- ======== GASTOS ======== -->
+  <section id="tab-gastos" class="tab" role="tabpanel" hidden>
+    <h2>Nuevo gasto</h2>
+    <form id="form-exp" class="card" autocomplete="off">
+      <div class="chips" id="chips"></div>
+      <label>Detalle
+        <input name="desc" type="text" maxlength="80" placeholder="Ej: Harina, carne, gas, cajas">
+      </label>
+      <div class="row2">
+        <label>Monto ($)
+          <input name="monto" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+        </label>
+        <label>¿Quién pagó?
+          <select name="quien" class="who-select"></select>
+        </label>
+      </div>
+      <div class="btns">
+        <button class="btn" type="submit" id="submit-exp">Agregar gasto</button>
+        <button class="btn ghost" type="button" id="cancel-exp" hidden>Cancelar</button>
+      </div>
+    </form>
+
+    <div class="list-head"><h2>Cargados</h2><b class="neg" id="tot-exp"></b></div>
+    <ul class="list" id="list-exp"></ul>
+  </section>
+
+  <!-- ======== DATOS ======== -->
+  <section id="tab-datos" class="tab" role="tabpanel" hidden>
+    <h2>Compartir con los otros dos</h2>
+    <div class="card">
+      <p class="muted" style="margin-top:0">Cada celular guarda sus datos por separado. Para que los tres vean lo mismo, mandá este link: quien lo abra puede cargar tus datos con un toque.</p>
+      <div class="btns">
+        <button class="btn wa" type="button" id="btnWa">Enviar por WhatsApp</button>
+        <button class="btn ghost" type="button" id="btnCopy">Copiar link</button>
+      </div>
+      <textarea id="linkBox" class="link-box" readonly hidden></textarea>
+      <p class="hint" id="fileHint" hidden>Estás abriendo el archivo directo desde el celular/PC. El link solo funciona para los demás cuando la app está publicada (por ejemplo en GitHub Pages).</p>
+    </div>
+
+    <h2>Respaldo</h2>
+    <div class="card">
+      <p class="muted" style="margin-top:0">Bajá un archivo JSON con todo, o cargá uno que te hayan pasado.</p>
+      <div class="btns">
+        <button class="btn sec" type="button" id="btnDown">Descargar respaldo</button>
+        <button class="btn ghost" type="button" id="btnUp">Cargar respaldo</button>
+      </div>
+      <input type="file" id="fileIn" accept=".json,application/json" hidden>
+    </div>
+
+    <h2>Empezar de nuevo</h2>
+    <div class="card">
+      <p class="muted" style="margin-top:0">Borra todos los gastos e ingresos de este celular y deja la venta inicial (40 docenas a $18.000).</p>
+      <button class="btn danger" type="button" id="btnReset" style="width:100%">Borrar todo</button>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" role="tablist" aria-label="Secciones">
+  <button role="tab" data-tab="resumen" aria-selected="true"><span class="ic">📊</span>Balance</button>
+  <button role="tab" data-tab="ingresos" aria-selected="false"><span class="ic">💰</span>Ingresos</button>
+  <button role="tab" data-tab="gastos" aria-selected="false"><span class="ic">🧾</span>Gastos</button>
+  <button role="tab" data-tab="datos" aria-selected="false"><span class="ic">🔄</span>Datos</button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="dlgImport">
+  <h3>Datos recibidos</h3>
+  <p id="dlgText"></p>
+  <p class="warn-text" id="dlgWarn" hidden></p>
+  <div class="btns">
+    <button class="btn" type="button" id="dlgOk">Cargar estos datos</button>
+    <button class="btn ghost" type="button" id="dlgNo">Descartar</button>
+  </div>
+</dialog>
+
+<noscript><p style="padding:20px">Esta app necesita JavaScript para funcionar.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= Config ================= */
+  const KEY = 'gonlo-kan-brasil-2027:v1';
+  const PEOPLE = [
+    { id: 'gonzalo', name: 'Gonzalo', cls: 'a1' },
+    { id: 'pepe',    name: 'Pepe',    cls: 'a2' },
+    { id: 'gabi',    name: 'Gabi',    cls: 'a3' }
+  ];
+  const ALL = 'todos'; // "los 3 por igual / caja común"
+  const CHIPS = ['Harina', 'Carne', 'Cebolla', 'Huevos', 'Gas', 'Tapas', 'Cajas', 'Transporte', 'Otros'];
+
+  /* ================= Utilidades ================= */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const money = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
+  const fmt = n => money.format(Math.round(n) || 0);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let uidN = 0;
+  const uid = () => Date.now().toString(36) + (uidN++).toString(36) + Math.random().toString(36).slice(2, 5);
+  const pad = n => String(n).padStart(2, '0');
+  const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  const fmtDate = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
+  const fmtStamp = ts => new Date(ts).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const personName = id => (PEOPLE.find(p => p.id === id) || {}).name || '';
+
+  function toB64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function fromB64(s) {
+    s = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    const bin = atob(s);
+    return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+  }
+
+  /* ================= Estado y guardado ================= */
+  let memoryStore = null;
+  let storageOk = true;
+  const readStore = () => { try { return localStorage.getItem(KEY); } catch (e) { return memoryStore; } };
+  const writeStore = v => { try { localStorage.setItem(KEY, v); return true; } catch (e) { memoryStore = v; return false; } };
+
+  function defaultState() {
+    return { v: 1, sales: { docenas: 40, precio: 18000, quien: ALL }, incomes: [], expenses: [], updatedAt: Date.now() };
+  }
+
+  // Valida y limpia cualquier dato que venga de afuera (localStorage, archivo o link)
+  function sanitize(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    if (!('sales' in raw) && !('incomes' in raw) && !('expenses' in raw)) return null;
+    const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+    const who = v => (v === ALL || PEOPLE.some(p => p.id === v)) ? v : ALL;
+    const str = v => String(v == null ? '' : v).slice(0, 80);
+    const items = a => Array.isArray(a) ? a.filter(x => x && typeof x === 'object').slice(0, 1000).map(x => ({
+      id: uid(),
+      desc: str(x.desc).trim(),
+      monto: Math.max(0, num(x.monto)),
+      quien: who(x.quien),
+      fecha: /^\d{4}-\d{2}-\d{2}$/.test(x.fecha) ? x.fecha : todayISO()
+    })) : [];
+    const s = raw.sales && typeof raw.sales === 'object' ? raw.sales : {};
+    return {
+      v: 1,
+      sales: { docenas: Math.max(0, num(s.docenas)), precio: Math.max(0, num(s.precio)), quien: who(s.quien) },
+      incomes: items(raw.incomes),
+      expenses: items(raw.expenses),
+      updatedAt: num(raw.updatedAt) || Date.now()
+    };
+  }
+
+  function load() {
+    const raw = readStore();
+    if (raw) { try { const s = sanitize(JSON.parse(raw)); if (s) return s; } catch (e) { /* datos dañados: arranca de cero */ } }
+    return defaultState();
+  }
+
+  let state = load();
+  const persist = () => { storageOk = writeStore(JSON.stringify(state)); };
+
+  function commit() {
+    state.updatedAt = Date.now();
+    persist();
+    renderAll();
+  }
+
+  /* ================= Cálculo del balance ================= */
+  function compute(s) {
+    const n = PEOPLE.length;
+    const collected = {}, paid = {};
+    PEOPLE.forEach(p => { collected[p.id] = 0; paid[p.id] = 0; });
+    let totalInc = 0, totalExp = 0;
+
+    const add = (bucket, monto, quien) => {
+      if (quien === ALL) PEOPLE.forEach(p => { bucket[p.id] += monto / n; });
+      else if (bucket[quien] !== undefined) bucket[quien] += monto;
+    };
+
+    const salesTotal = s.sales.docenas * s.sales.precio;
+    totalInc += salesTotal; add(collected, salesTotal, s.sales.quien);
+    s.incomes.forEach(i => { totalInc += i.monto; add(collected, i.monto, i.quien); });
+    s.expenses.forEach(e => { totalExp += e.monto; add(paid, e.monto, e.quien); });
+
+    const profit = totalInc - totalExp;
+    const share = profit / n;
+    const people = PEOPLE.map(p => {
+      const hold = collected[p.id] - paid[p.id];   // plata que tiene en mano
+      return { id: p.id, name: p.name, cls: p.cls, collected: collected[p.id], paid: paid[p.id], hold, diff: hold - share };
+    });
+
+    // Quién le pasa a quién (mínimo de transferencias)
+    const give = people.filter(p => p.diff > 0.5).map(p => ({ p, rest: p.diff })).sort((a, b) => b.rest - a.rest);
+    const take = people.filter(p => p.diff < -0.5).map(p => ({ p, rest: -p.diff })).sort((a, b) => b.rest - a.rest);
+    const transfers = [];
+    let i = 0, j = 0;
+    while (i < give.length && j < take.length) {
+      const amt = Math.min(give[i].rest, take[j].rest);
+      transfers.push({ from: give[i].p.name, to: take[j].p.name, amt });
+      give[i].rest -= amt; take[j].rest -= amt;
+      if (give[i].rest < 0.5) i++;
+      if (take[j].rest < 0.5) j++;
+    }
+    return { salesTotal, totalInc, totalExp, profit, share, people, transfers };
+  }
+
+  /* ================= Render ================= */
+  function renderChip() {
+    const chip = $('#saveChip');
+    if (!storageOk) {
+      chip.textContent = '⚠ No se pudo guardar en este navegador · usá Datos → Descargar respaldo';
+      chip.classList.add('warn');
+    } else {
+      chip.classList.remove('warn');
+      chip.textContent = '💾 Guardado en este celular · ' + fmtStamp(state.updatedAt);
+    }
+  }
+
+  function renderResumen() {
+    const c = compute(state);
+    const empty = state.expenses.length === 0 && state.incomes.length === 0;
+    const loss = c.share < 0;
+
+    let personas = c.people.map(p => {
+      let cls = 'ok', txt = '<strong>Al día ✓</strong>';
+      if (p.diff > 0.5) { cls = 'entrega'; txt = 'Tiene de más<strong>Entrega ' + fmt(p.diff) + '</strong>'; }
+      else if (p.diff < -0.5) { cls = 'recibe'; txt = 'Le deben<strong>Recibe ' + fmt(-p.diff) + '</strong>'; }
+      return '<div class="persona">' +
+        '<div class="av ' + p.cls + '">' + esc(p.name[0]) + '</div>' +
+        '<div class="pinfo"><b>' + esc(p.name) + '</b><small>Cobró ' + fmt(p.collected) + ' · Pagó ' + fmt(p.paid) + '<br>En mano ' + fmt(p.hold) + ' · le toca ' + fmt(c.share) + '</small></div>' +
+        '<div class="pest ' + cls + '">' + txt + '</div></div>';
+    }).join('');
+
+    let pagos;
+    if (c.transfers.length) {
+      pagos = '<ul class="pagos">' + c.transfers.map(t =>
+        '<li><b>' + esc(t.from) + '</b> le pasa <b>' + fmt(t.amt) + '</b> a <b>' + esc(t.to) + '</b></li>').join('') + '</ul>';
+    } else {
+      pagos = '<div class="vacio">' + (empty ? 'Cargá los gastos en la pestaña “Gastos” para ver quién le pasa a quién.' : 'Nadie le debe nada a nadie 🎉') + '</div>';
+    }
+
+    $('#resumen').innerHTML =
+      '<div class="hero">' +
+        '<div class="hero-label">' + (loss ? 'Cada uno pone' : 'Cada uno se lleva') + '</div>' +
+        '<div class="hero-num ' + (loss ? 'loss' : '') + '">' + fmt(Math.abs(c.share)) + '</div>' +
+        '<div class="hero-sub">' + (loss ? 'Pérdida' : 'Ganancia neta') + ' de ' + fmt(Math.abs(c.profit)) + ' ÷ 3</div>' +
+      '</div>' +
+      '<div class="kpis">' +
+        '<div class="kpi"><span>Ingresos</span><b class="pos">' + fmt(c.totalInc) + '</b></div>' +
+        '<div class="kpi"><span>Gastos</span><b class="neg">' + fmt(c.totalExp) + '</b></div>' +
+      '</div>' +
+      '<h2>Por persona</h2>' + personas +
+      '<h2>Cómo saldar cuentas</h2><div class="card">' + pagos + '</div>';
+  }
+
+  function whoLabel(type, quien) {
+    if (quien === ALL) return type === 'inc' ? 'Cobraron los 3 por igual' : 'Caja común (los 3 por igual)';
+    return personName(quien) + (type === 'inc' ? ' cobró' : ' pagó');
+  }
+
+  function itemHTML(type, it) {
+    const isEd = editing && editing.type === type && editing.id === it.id;
+    return '<li class="item' + (isEd ? ' editing' : '') + '">' +
+      '<div class="item-main"><b>' + esc(it.desc || 'Sin detalle') + '</b><small>' + esc(whoLabel(type, it.quien)) + (it.fecha ? ' · ' + fmtDate(it.fecha) : '') + '</small></div>' +
+      '<div class="item-amt ' + (type === 'inc' ? 'pos' : 'neg') + '">' + (type === 'inc' ? '+' : '−') + fmt(it.monto) + '</div>' +
+      '<div class="item-btns">' +
+        '<button type="button" class="ico" data-act="edit" data-type="' + type + '" data-id="' + esc(it.id) + '" aria-label="Editar">✎</button>' +
+        '<button type="button" class="ico" data-act="del" data-type="' + type + '" data-id="' + esc(it.id) + '" aria-label="Eliminar">✕</button>' +
+      '</div></li>';
+  }
+
+  function renderList(type) {
+    const list = type === 'inc' ? state.incomes : state.expenses;
+    const ul = $('#list-' + type);
+    ul.innerHTML = list.length
+      ? list.slice().reverse().map(it => itemHTML(type, it)).join('')
+      : '<li class="vacio card">' + (type === 'inc' ? 'Todavía no cargaste otros ingresos.' : 'Todavía no cargaste gastos.') + '</li>';
+    const total = list.reduce((a, b) => a + b.monto, 0);
+    $('#tot-' + type).textContent = list.length ? fmt(total) + ' · ' + list.length : '';
+  }
+
+  function renderVenta() {
+    const s = state.sales;
+    $('#ventaCalc').textContent = (s.docenas || 0) + ' docenas × ' + fmt(s.precio);
+    $('#ventaTotal').textContent = fmt(s.docenas * s.precio);
+  }
+
+  function renderAll() {
+    renderChip(); renderResumen(); renderVenta(); renderList('inc'); renderList('exp');
+  }
+
+  function syncSalesInputs() {
+    $('#docenas').value = state.sales.docenas;
+    $('#precio').value = state.sales.precio;
+    $('#ventaQuien').value = state.sales.quien;
+  }
+
+  /* ================= Tabs ================= */
+  function switchTab(name) {
+    $$('.tab').forEach(t => { t.hidden = t.id !== 'tab-' + name; });
+    $$('.nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+    window.scrollTo({ top: 0 });
+  }
+  $$('.nav button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  /* ================= Toast ================= */
+  let toastTimer;
+  function hideToast() { $('#toast').classList.remove('show'); }
+  function toast(msg, actionLabel, action) {
+    const t = $('#toast');
+    t.textContent = '';
+    const span = document.createElement('span');
+    span.textContent = msg;
+    t.appendChild(span);
+    if (actionLabel) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = actionLabel;
+      b.addEventListener('click', () => { action(); hideToast(); });
+      t.appendChild(b);
+    }
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, actionLabel ? 6000 : 2400);
+  }
+
+  /* ================= Formularios (ingresos / gastos) ================= */
+  let editing = null; // { type, id }
+
+  function formOf(type) { return $('#form-' + type); }
+  function listOf(type) { return type === 'inc' ? state.incomes : state.expenses; }
+
+  function stopEdit(type) {
+    if (!editing || (type && editing.type !== type)) return;
+    const t = editing.type;
+    editing = null;
+    const f = formOf(t);
+    f.elements.desc.value = ''; f.elements.monto.value = '';
+    $('#submit-' + t).textContent = t === 'inc' ? 'Agregar ingreso' : 'Agregar gasto';
+    $('#cancel-' + t).hidden = true;
+  }
+
+  function startEdit(type, id) {
+    const it = listOf(type).find(x => x.id === id);
+    if (!it) return;
+    if (editing) stopEdit();
+    editing = { type, id };
+    const f = formOf(type);
+    f.elements.desc.value = it.desc;
+    f.elements.monto.value = it.monto;
+    f.elements.quien.value = it.quien;
+    $('#submit-' + type).textContent = 'Guardar cambios';
+    $('#cancel-' + type).hidden = false;
+    renderList(type);
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    f.elements.desc.focus({ preventScroll: true });
+  }
+
+  ['inc', 'exp'].forEach(type => {
+    const f = formOf(type);
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const desc = f.elements.desc.value.trim();
+      const monto = parseFloat(f.elements.monto.value);
+      const quien = f.elements.quien.value;
+      if (!desc) { toast('Poné un detalle'); f.elements.desc.focus(); return; }
+      if (!(monto > 0)) { toast('Poné un monto mayor a 0'); f.elements.monto.focus(); return; }
+      const list = listOf(type);
+      if (editing && editing.type === type) {
+        const it = list.find(x => x.id === editing.id);
+        if (it) { it.desc = desc; it.monto = monto; it.quien = quien; }
+        stopEdit(type);
+        toast('Cambios guardados ✓');
+      } else {
+        list.push({ id: uid(), desc, monto, quien, fecha: todayISO() });
+        f.elements.desc.value = ''; f.elements.monto.value = '';
+        toast((type === 'inc' ? 'Ingreso' : 'Gasto') + ' agregado ✓');
+      }
+      commit();
+      f.elements.desc.focus();
+    });
+    $('#cancel-' + type).addEventListener('click', () => { stopEdit(type); renderList(type); });
+  });
+
+  // Editar / eliminar (delegación)
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const { act, type, id } = btn.dataset;
+    if (act === 'edit') startEdit(type, id);
+    if (act === 'del') {
+      const list = listOf(type);
+      const idx = list.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const [removed] = list.splice(idx, 1);
+      if (editing && editing.id === id) stopEdit();
+      commit();
+      toast((type === 'inc' ? 'Ingreso' : 'Gasto') + ' eliminado', 'Deshacer', () => {
+        list.splice(Math.min(idx, list.length), 0, removed);
+        commit();
+      });
+    }
+  });
+
+  // Atajos de gastos
+  $('#chips').innerHTML = CHIPS.map(c => '<button type="button" class="chip">' + esc(c) + '</button>').join('');
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    const f = formOf('exp');
+    f.elements.desc.value = b.textContent;
+    f.elements.monto.focus();
+  });
+
+  /* ================= Venta de empanadas ================= */
+  const whoOptions = (extra) => PEOPLE.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') +
+    '<option value="' + ALL + '">' + extra + '</option>';
+  $$('.who-select').forEach(sel => { sel.innerHTML = whoOptions('Los 3 por igual / caja común'); });
+
+  function onSalesChange() {
+    state.sales.docenas = Math.max(0, parseFloat($('#docenas').value) || 0);
+    state.sales.precio = Math.max(0, parseFloat($('#precio').value) || 0);
+    state.sales.quien = $('#ventaQuien').value;
+    commit();
+  }
+  ['#docenas', '#precio'].forEach(s => $(s).addEventListener('input', onSalesChange));
+  $('#ventaQuien').addEventListener('change', onSalesChange);
+
+  /* ================= Compartir / respaldo ================= */
+  function shareURL() { return location.href.split('#')[0] + '#d=' + toB64(JSON.stringify(state)); }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (err) { reject(err); }
+      ta.remove();
+    });
+  }
+
+  $('#btnWa').addEventListener('click', () => {
+    const msg = 'Gonlo Kan Brasil 2027 🥟🇧🇷 — datos actualizados. Abrí el link y tocá "Cargar estos datos":\n' + shareURL();
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+
+  $('#btnCopy').addEventListener('click', () => {
+    const url = shareURL();
+    copyText(url).then(() => toast('Link copiado ✓')).catch(() => {
+      const box = $('#linkBox');
+      box.hidden = false; box.value = url; box.focus(); box.select();
+      toast('Copialo a mano desde el cuadro');
+    });
+  });
+
+  if (location.protocol === 'file:') $('#fileHint').hidden = false;
+
+  $('#btnDown').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'gonlo-kan-brasil-2027.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('Respaldo descargado ✓');
+  });
+
+  $('#btnUp').addEventListener('click', () => $('#fileIn').click());
+  $('#fileIn').addEventListener('change', e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = sanitize(JSON.parse(reader.result));
+        if (!data) throw new Error('formato');
+        offerImport(data);
+      } catch (err) { toast('Ese archivo no es un respaldo válido'); }
+    };
+    reader.readAsText(file);
+  });
+
+  $('#btnReset').addEventListener('click', () => {
+    if (!confirm('¿Borrar todos los gastos e ingresos de este celular? No se puede deshacer.')) return;
+    stopEdit();
+    state = defaultState();
+    syncSalesInputs();
+    persist();
+    renderAll();
+    toast('Todo borrado');
+  });
+
+  /* ---------- Importar (archivo o link) ---------- */
+  let pending = null;
+  const dlg = $('#dlgImport');
+
+  function applyImport(data) {
+    stopEdit();
+    state = data;
+    syncSalesInputs();
+    persist();
+    renderAll();
+    toast('Datos cargados ✓');
+  }
+
+  function offerImport(data) {
+    const c = compute(data);
+    const txt = data.expenses.length + ' gastos, ' + data.incomes.length + ' ingresos extra, ' + data.sales.docenas +
+      ' docenas. Ganancia neta ' + fmt(c.profit) + ' (' + fmt(c.share) + ' cada uno). Última edición: ' + fmtStamp(data.updatedAt) +
+      '. Esto reemplaza lo que hay en este celular.';
+    const newer = state.updatedAt > data.updatedAt &&
+      (state.expenses.length || state.incomes.length);
+    pending = data;
+    $('#dlgText').textContent = txt;
+    const warn = $('#dlgWarn');
+    warn.hidden = !newer;
+    if (newer) warn.textContent = '⚠ Este celular tiene datos más nuevos (' + fmtStamp(state.updatedAt) + '). Si cargás estos, se pierden.';
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else if (confirm('Datos recibidos. ' + txt + '\n\n¿Cargarlos?')) { applyImport(pending); pending = null; }
+  }
+
+  $('#dlgOk').addEventListener('click', () => { const d = pending; pending = null; dlg.close(); if (d) applyImport(d); });
+  $('#dlgNo').addEventListener('click', () => { pending = null; dlg.close(); });
+
+  function checkHash() {
+    const m = location.hash.match(/^#d=([A-Za-z0-9_-]+)$/);
+    if (!m) return;
+    try {
+      const data = sanitize(JSON.parse(fromB64(m[1])));
+      history.replaceState(null, '', location.href.split('#')[0]);
+      if (data) offerImport(data); else toast('El link no tiene datos válidos');
+    } catch (e) {
+      history.replaceState(null, '', location.href.split('#')[0]);
+      toast('El link está dañado o incompleto');
+    }
+  }
+  window.addEventListener('hashchange', checkHash);
+
+  /* ================= Arranque ================= */
+  syncSalesInputs();
+  persist();
+  renderAll();
+  checkHash();
+})();
+</script>
+</body>
+</html>
